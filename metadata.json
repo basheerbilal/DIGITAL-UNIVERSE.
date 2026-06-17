@@ -1,0 +1,8 @@
+{
+  "name": "Digital Universe - Tech Ecosystem",
+  "description": "Premium tech ecosystem featuring high-performance smart devices and gadgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "image"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory asset",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "isFlashSale": { "type": "boolean" },
+        "specs": { "type": "object" },
+        "rating": { "type": "number" },
+        "reviews": { "type": "number" }
+      },
+      "required": ["name", "description", "price", "image", "category", "rating", "reviews"]
+    },
+    "Review": {
+      "title": "Product Review",
+      "description": "User feedback and rating for a product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Shipping destination",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["Home", "Work"] },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "zipCode": { "type": "string" },
+        "isDefault": { "type": "boolean" }
+      },
+      "required": ["type", "fullName", "phoneNumber", "street", "city", "state", "zipCode", "isDefault"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Purchase transaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Shipped", "Delivered", "Cancelled"] },
+        "items": { "type": "array" },
+        "shippingAddress": { "$ref": "Address" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "total", "status", "items", "shippingAddress", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "Administrative audit trail",
+      "type": "object",
+      "properties": {
+        "operatorEmail": { "type": "string" },
+        "operatorUid": { "type": "string" },
+        "actionType": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["operatorEmail", "operatorUid", "actionType", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "activityLogs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "Log of admin operations"
+    },
+    "categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Collection of categories"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products"
+    },
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of product reviews"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of customer orders"
+    }
+  }
+}
